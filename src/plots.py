@@ -179,9 +179,17 @@ def plot_freight_value_weight_relationship(df: DataFrame):
     Args:
         df (DataFrame): Dataframe with freight value weight relationship query result
     """
-    # TODO: plot freight value weight relationship using seaborn scatterplot.
-    # Your x-axis should be weight and, y-axis freight value.
-    raise NotImplementedError
+    _, ax = plt.subplots(figsize=(10, 6))
+    sns.scatterplot(
+        data=df,
+        x="product_weight_g",
+        y="freight_value",
+        ax=ax,
+    )
+    ax.set_title("Freight value vs Product weight (per delivered order)")
+    ax.set_xlabel("Product weight (g)")
+    ax.set_ylabel("Freight value")
+    plt.show()
 
 
 def plot_delivery_date_difference(df: DataFrame):
@@ -201,7 +209,15 @@ def plot_order_amount_per_day_with_holidays(df: DataFrame):
     Args:
         df (DataFrame): Dataframe with order amount per day with holidays query result
     """
-    # TODO: plot order amount per day with holidays using matplotlib.
-    # Mark holidays with vertical lines.
-    # Hint: use plt.axvline.
-    raise NotImplementedError
+    _, ax = plt.subplots(figsize=(14, 6))
+    ax.plot(df["date"], df["order_count"], color="steelblue", linewidth=1)
+    ax.set_title("Order amount per day in 2017 with holidays marked")
+    ax.set_xlabel("Date")
+    ax.set_ylabel("Order count")
+
+    holiday_dates = df.loc[df["holiday"], "date"]
+    for holiday in holiday_dates:
+        ax.axvline(x=holiday, color="red", linestyle="--", alpha=0.5)
+
+    plt.tight_layout()
+    plt.show()

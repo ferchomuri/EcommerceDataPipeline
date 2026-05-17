@@ -112,6 +112,7 @@ venv/
 ENV/
 env.bak/
 venv.bak/
+venv-airflow/
 
 # Spyder project settings
 .spyderproject
@@ -141,3 +142,26 @@ cython_debug/
 
 # dataset
 dataset/*
+
+REVIEW.md
+
+# --- Proyecto Olist ELT ---
+
+# SQLite warehouse (generado por load/transform)
+olist.db
+
+# Apache Airflow (local runtime)
+airflow_home/
+
+# Salidas del DAG
+airflow/staging/
+airflow/reports/
+
+# Pickles intermedios del DAG
+*.pkl
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
